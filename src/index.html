@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evolution - Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <span class="logo-icon">⚡</span>
+                <span class="logo-text">Evolution</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <ul class="nav-list">
+                <li class="nav-item active">
+                    <a href="#" class="nav-link">
+                        <i data-lucide="layout-dashboard"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <i data-lucide="user"></i>
+                        <span>Perfil</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <i data-lucide="bar-chart-3"></i>
+                        <span>Relatórios</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <i data-lucide="message-circle"></i>
+                        <span>Mensagens</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <i data-lucide="settings"></i>
+                        <span>Configurações</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <i data-lucide="help-circle"></i>
+                        <span>Suporte</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="upgrade-card">
+                <div class="upgrade-icon">
+                    <i data-lucide="crown"></i>
+                </div>
+                <h3>Upgrade Premium</h3>
+                <p>Desbloqueie recursos avançados</p>
+                <button class="upgrade-btn">
+                    <span>Fazer Upgrade</span>
+                    <i data-lucide="arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="main-header">
+            <div class="header-left">
+                <h1 class="greeting">Olá, <span class="user-name">Admin</span>!</h1>
+                <p class="date-info">Bem-vindo de volta ao seu dashboard</p>
+            </div>
+            <div class="header-center">
+                <div class="search-box">
+                    <i data-lucide="search"></i>
+                    <input type="text" placeholder="Buscar...">
+                </div>
+            </div>
+            <div class="header-right">
+                <button class="notification-btn">
+                    <i data-lucide="bell"></i>
+                    <span class="notification-badge">3</span>
+                </button>
+                <div class="user-profile">
+                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&h=40&fit=crop&crop=face" alt="Profile" class="profile-img">
+                    <div class="profile-info">
+                        <span class="profile-name">Admin</span>
+                        <span class="profile-role">Administrador</span>
+                    </div>
+                    <i data-lucide="chevron-down"></i>
+                </div>
+            </div>
+        </header>
+
+        <!-- KPI Cards -->
+        <section class="kpi-section">
+            <div class="kpi-grid">
+                <div class="kpi-card sales">
+                    <div class="kpi-icon">
+                        <i data-lucide="trending-up"></i>
+                    </div>
+                    <div class="kpi-content">
+                        <h3 class="kpi-value">R$ 24.580</h3>
+                        <p class="kpi-label">Leads Hoje</p>
+                        <div class="kpi-change positive">
+                            <i data-lucide="arrow-up"></i>
+                            <span>+12.5%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="kpi-card customers">
+                    <div class="kpi-icon">
+                        <i data-lucide="users"></i>
+                    </div>
+                    <div class="kpi-content">
+                        <h3 class="kpi-value">1.247</h3>
+                        <p class="kpi-label">Novos Clientes</p>
+                        <div class="kpi-change positive">
+                            <i data-lucide="arrow-up"></i>
+                            <span>+8.2%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="kpi-card tickets">
+                    <div class="kpi-icon">
+                        <i data-lucide="headphones"></i>
+                    </div>
+                    <div class="kpi-content">
+                        <h3 class="kpi-value">23</h3>
+                        <p class="kpi-label">Chamados Abertos</p>
+                        <div class="kpi-change negative">
+                            <i data-lucide="arrow-down"></i>
+                            <span>-3.1%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="kpi-card revenue">
+                    <div class="kpi-icon">
+                        <i data-lucide="dollar-sign"></i>
+                    </div>
+                    <div class="kpi-content">
+                        <h3 class="kpi-value">R$ 157.2K</h3>
+                        <p class="kpi-label">Faturamento Mensal</p>
+                        <div class="kpi-change positive">
+                            <i data-lucide="arrow-up"></i>
+                            <span>+15.7%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Charts and Secondary Cards -->
+        <section class="dashboard-content">
+            <div class="content-grid">
+                <!-- Chart Card -->
+                <div class="chart-card">
+                    <div class="card-header">
+                        <h2>Vendas por Período</h2>
+                        <div class="chart-filters">
+                            <button class="filter-btn active">Dia</button>
+                            <button class="filter-btn">Semana</button>
+                            <button class="filter-btn">Mês</button>
+                            <button class="filter-btn">Ano</button>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="salesChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Progress Card -->
+                <div class="progress-card">
+                    <h3>Meta Mensal</h3>
+                    <div class="progress-circle">
+                        <svg class="progress-ring" width="120" height="120">
+                            <circle
+                                class="progress-ring-bg"
+                                stroke="#1a1a2e"
+                                stroke-width="8"
+                                fill="transparent"
+                                r="52"
+                                cx="60"
+                                cy="60"/>
+                            <circle
+                                class="progress-ring-fill"
+                                stroke="#00f7ff"
+                                stroke-width="8"
+                                fill="transparent"
+                                r="52"
+                                cx="60"
+                                cy="60"
+                                stroke-dasharray="326.56"
+                                stroke-dashoffset="81.64"/>
+                        </svg>
+                        <div class="progress-text">
+                            <span class="progress-percentage">75%</span>
+                            <span class="progress-label">Concluído</span>
+                        </div>
+                    </div>
+                    <div class="progress-details">
+                        <div class="progress-item">
+                            <span>Meta:</span>
+                            <span>R$ 200K</span>
+                        </div>
+                        <div class="progress-item">
+                            <span>Alcançado:</span>
+                            <span>R$ 150K</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Transactions -->
+            <div class="transactions-section">
+                <div class="transactions-card">
+                    <div class="card-header">
+                        <h3>Transações Recentes</h3>
+                        <a href="#" class="view-all">Ver todas</a>
+                    </div>
+                    <div class="transactions-list">
+                        <div class="transaction-item">
+                            <div class="transaction-icon positive">
+                                <i data-lucide="arrow-down"></i>
+                            </div>
+                            <div class="transaction-info">
+                                <h4>Pagamento Recebido</h4>
+                                <p>Cliente: Maria Silva</p>
+                            </div>
+                            <div class="transaction-amount positive">
+                                +R$ 2.450,00
+                            </div>
+                        </div>
+
+                        <div class="transaction-item">
+                            <div class="transaction-icon negative">
+                                <i data-lucide="arrow-up"></i>
+                            </div>
+                            <div class="transaction-info">
+                                <h4>Pagamento Fornecedor</h4>
+                                <p>Tech Solutions Ltda</p>
+                            </div>
+                            <div class="transaction-amount negative">
+                                -R$ 850,00
+                            </div>
+                        </div>
+
+                        <div class="transaction-item">
+                            <div class="transaction-icon positive">
+                                <i data-lucide="arrow-down"></i>
+                            </div>
+                            <div class="transaction-info">
+                                <h4>Venda Online</h4>
+                                <p>Produto: Licença Premium</p>
+                            </div>
+                            <div class="transaction-amount positive">
+                                +R$ 599,00
+                            </div>
+                        </div>
+
+                        <div class="transaction-item">
+                            <div class="transaction-icon positive">
+                                <i data-lucide="arrow-down"></i>
+                            </div>
+                            <div class="transaction-info">
+                                <h4>Assinatura Mensal</h4>
+                                <p>Cliente: João Santos</p>
+                            </div>
+                            <div class="transaction-amount positive">
+                                +R$ 299,00
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Contacts -->
+                <div class="contacts-card">
+                    <div class="card-header">
+                        <h3>Contatos Recentes</h3>
+                        <a href="#" class="view-all">Ver todos</a>
+                    </div>
+                    <div class="contacts-list">
+                        <div class="contact-item">
+                            <img src="https://images.unsplash.com/photo-1494790108755-2616b612b123?w=40&h=40&fit=crop&crop=face" alt="Contact" class="contact-avatar">
+                            <div class="contact-info">
+                                <h4>Ana Costa</h4>
+                                <p>Última conversa: 2h atrás</p>
+                            </div>
+                            <div class="contact-amount">
+                                R$ 1.200
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=40&h=40&fit=crop&crop=face" alt="Contact" class="contact-avatar">
+                            <div class="contact-info">
+                                <h4>Carlos Mendes</h4>
+                                <p>Última conversa: 1 dia atrás</p>
+                            </div>
+                            <div class="contact-amount">
+                                R$ 3.450
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=40&h=40&fit=crop&crop=face" alt="Contact" class="contact-avatar">
+                            <div class="contact-info">
+                                <h4>Beatriz Lima</h4>
+                                <p>Última conversa: 3 dias atrás</p>
+                            </div>
+                            <div class="contact-amount">
+                                R$ 890
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Initialize chart
+        const ctx = document.getElementById('salesChart').getContext('2d');
+        const salesChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12'],
+                datasets: [{
+                    label: 'Vendas (R$)',
+                    data: [12000, 19000, 15000, 25000, 22000, 30000, 28000, 35000, 32000, 40000, 38000, 45000],
+                    borderColor: '#00f7ff',
+                    backgroundColor: 'rgba(0, 247, 255, 0.1)',
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.4,
+                    pointBackgroundColor: '#00f7ff',
+                    pointBorderColor: '#ffffff',
+                    pointBorderWidth: 2,
+                    pointRadius: 6,
+                    pointHoverRadius: 8
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: {
+                            color: 'rgba(255, 255, 255, 0.1)'
+                        },
+                        ticks: {
+                            color: 'rgba(255, 255, 255, 0.7)',
+                            callback: function(value) {
+                                return 'R$ ' + (value / 1000) + 'K';
+                            }
+                        }
+                    },
+                    x: {
+                        grid: {
+                            color: 'rgba(255, 255, 255, 0.1)'
+                        },
+                        ticks: {
+                            color: 'rgba(255, 255, 255, 0.7)'
+                        }
+                    }
+                }
+            }
+        });
+
+        // Filter buttons functionality
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelector('.filter-btn.active').classList.remove('active');
+                this.classList.add('active');
+                
+                // Update chart data based on filter
+                // This would typically fetch new data from API
+                updateChart(this.textContent.toLowerCase());
+            });
+        });
+
+        function updateChart(period) {
+            // Simulate different data for different periods
+            const data = {
+                'dia': [1200, 1900, 1500, 2500, 2200, 3000, 2800, 3500, 3200, 4000, 3800, 4500],
+                'semana': [8000, 12000, 10000, 16000, 14000, 20000, 18000, 22000, 20000, 25000, 23000, 28000],
+                'mês': [50000, 65000, 55000, 80000, 70000, 95000, 85000, 110000, 100000, 125000, 115000, 140000],
+                'ano': [600000, 780000, 660000, 960000, 840000, 1140000, 1020000, 1320000, 1200000, 1500000, 1380000, 1680000]
+            };
+
+            salesChart.data.datasets[0].data = data[period] || data['dia'];
+            salesChart.update();
+        }
+
+        // Logout functionality
+        function logout() {
+            if (confirm('Tem certeza que deseja sair?')) {
+                window.location.href = '/login';
+            }
+        }
+
+        // Add logout button to profile dropdown (if needed)
+        document.querySelector('.user-profile').addEventListener('click', function() {
+            // Toggle dropdown menu
+            console.log('Profile clicked - implement dropdown menu');
+        });
+    </script>
+</body>
+</html>
